@@ -1,0 +1,38 @@
+PROJECT #2  STATIC ANALYSIS - Smonet smart-lock app (com.generalcomp.smonetc 3.5.7)
+========================================================================
+
+[F1] Transport security (network_security_config_DECODED.xml)
+  cleartextTrafficPermitted = true  <-- app allows plain HTTP
+  trusts user-installed certs = YES <-- traffic MITM-able with a proxy CA, no pinning
+
+[F2] Hardcoded secrets in assets/JAODMConfigInfo.json (shipped in the APK)
+    verifyMixStr         = Japass^2>.j
+    verifyEseeCloudStr   = Japass^2>.j
+    realMixStr           = YF27qme4IuQiDtZ3YQo6aoRE
+    realBundle           = d6gMoS9ypmlAe38Rdz8VejkQ
+    appBundle            = Wa5sQRJYB9Fq4eKlm74GvpF7
+
+[F3] Cleartext (http://) device-cloud / LAN endpoints hardcoded in dex
+     http://192.168.21.181:81
+     http://gw.msndvr.com
+     http://gw.msndvr.com/gwsvr/device
+     http://image.cnamedomain.com
+     http://iottest.dvr163.com
+     http://ngw.dvr163.com
+     http://ngw.dvr163.com/secure/nonce
+     http://ngw.dvr163.com/secure/psts?request_id=
+
+[F4] Weak cryptographic primitives referenced in dex (count)
+    AES/ECB      x1
+    DES/         x1
+    RC4          x92
+    PBEWithMD5   x25
+
+[F5] Over-privilege & attack surface (from manifest)
+    36 permissions incl. FINE_LOCATION, CAMERA, RECORD_AUDIO, READ_PHONE_STATE,
+    REQUEST_INSTALL_PACKAGES; exported BlueToothScanService & LanScanService.
+    minSdk=22 (runs on Android 5.1 with weaker TLS). Bundles ByteDance/Pangolin ad SDK.
+
+========================================================================
+Summary: plain-HTTP allowed + user-cert trust (easy MITM), hardcoded signing
+secrets in the APK, weak crypto (ECB/DES/RC4/MD5), and ad SDKs in a lock app.
