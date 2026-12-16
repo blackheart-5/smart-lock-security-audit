@@ -45,5 +45,5 @@ and removal of hardcoded secrets.
 | `lock_api_test.py` | test API reproducing the flaws + the replay and IDOR attack walkthrough |
 | `screenshots/` | evidence |
 
-*Academic security project. All attacks were run against a local test server I
-built; no real device or third-party service was targeted.*
+*All attacks were run against a local test server I built; no real device or
+third-party service was targeted.*
